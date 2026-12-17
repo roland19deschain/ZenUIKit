@@ -2,6 +2,9 @@ import UIKit
 
 public extension CGImagePropertyOrientation {
 	
+	/// Creates a Core Graphics image orientation that matches the given UIKit image orientation.
+	///
+	/// - Parameter orientation: The UIKit image orientation.
 	init(_ orientation: UIImage.Orientation) {
 		switch orientation {
 		case .up:

@@ -1,5 +1,7 @@
 import UIKit
 
+/// A transition animator that presents or pushes a view controller
+/// by growing it from the point given by the starting point provider.
 public final class ScaleTransformPresentTransitionAnimator: BounceTransitionAnimator {
 	
 	// MARK: - Stored Properties - References
@@ -8,6 +10,13 @@ public final class ScaleTransformPresentTransitionAnimator: BounceTransitionAnim
 	
 	// MARK: - Life Cycle
 	
+	/// Creates a scale transform present animator.
+	///
+	/// - Parameters:
+	///   - transitionStartingPointProvider: The object that provides the point the view controller grows from.
+	///   - type: The kind of transition the animator is used for.
+	///   - duration: The duration of the transition, in seconds.
+	///   - dampingRatio: The damping ratio of the spring animation, from `0.0` to `1.0`.
 	public init(
 		transitionStartingPointProvider: TransitionStartingPointProviderProtocol,
 		type: TransitionType = .navigation,

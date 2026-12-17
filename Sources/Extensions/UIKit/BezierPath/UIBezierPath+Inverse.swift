@@ -2,18 +2,20 @@ import UIKit
 
 public extension UIBezierPath {
 	
-	/// Options for building an inverse _UIBezierPath_.
-	enum InverseOption {
+	/// Options for building an inverse `UIBezierPath`.
+	enum InverseOption: Sendable {
+		/// The path is inverted within an infinite rectangle.
 		case infiniteSurroundings
+		/// The path is inverted within its bounding box, including the control points.
 		case boundingBoxWithControlPoints
+		/// The path is inverted within its smallest bounding box, excluding the control points.
 		case smallestBoundingBox
 	}
 	
-	/**
-	Turns the receiver inside out, in accordance with the specified options.
-	- parameter option: An option to build a inverse path.
-	- returns: An inverse path.
-	*/
+	/// Returns the receiver turned inside out, in accordance with the specified option.
+	///
+	/// - Parameter option: An option that defines the area the path is inverted within.
+	/// - Returns: An inverse path.
 	func inverse(with option: InverseOption) -> UIBezierPath {
 		var rect: CGRect = .zero
 		

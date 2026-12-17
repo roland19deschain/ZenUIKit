@@ -2,19 +2,27 @@ import UIKit
 
 public extension NSLayoutConstraint {
 	
-	/// Returns the constraint sender with the passed priority.
+	/// Sets the given priority to the constraint.
 	///
-	/// - Parameter priority: The priority to be set.
-	/// - Returns: The receiver adjusted with the new priority.
+	/// ```swift
+	/// view.widthAnchor.constraint(equalToConstant: 100).priority(.defaultHigh)
+	/// ```
+	///
+	/// - Parameter priority: The priority to set.
+	/// - Returns: The receiver, to allow chaining calls.
 	func priority(_ priority: Float) -> NSLayoutConstraint {
 		self.priority = .init(priority)
 		return self
 	}
 
-	/// Returns the constraint sender with the passed priority.
+	/// Sets the given priority to the constraint.
 	///
-	/// - Parameter priority: The priority to be set.
-	/// - Returns: The receiver adjusted with the new priority.
+	/// ```swift
+	/// view.widthAnchor.constraint(equalToConstant: 100).priority(.defaultHigh)
+	/// ```
+	///
+	/// - Parameter priority: The priority to set.
+	/// - Returns: The receiver, to allow chaining calls.
 	func priority(_ priority: UILayoutPriority) -> NSLayoutConstraint {
 		self.priority = priority
 		return self
@@ -24,7 +32,18 @@ public extension NSLayoutConstraint {
 
 public extension NSLayoutConstraint {
 
-	/// Activate the layouts defined in the result builder parameter `constraints`.
+	/// Activates the constraints built by the given closure.
+	///
+	/// ```swift
+	/// NSLayoutConstraint.activate {
+	///     label.centerConstraints(to: view)
+	///     if isCompact {
+	///         label.widthAnchor.constraint(equalToConstant: 200)
+	///     }
+	/// }
+	/// ```
+	///
+	/// - Parameter constraints: A closure that builds the constraints to activate.
 	static func activate(
 		@AutoLayoutBuilder constraints: () -> [NSLayoutConstraint]
 	) {

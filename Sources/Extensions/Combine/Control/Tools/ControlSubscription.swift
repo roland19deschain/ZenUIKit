@@ -1,6 +1,7 @@
 import UIKit
 import Combine
 
+/// A subscription that forwards control events to a subscriber.
 final class ControlSubscription<
 	SubscriberType: Subscriber,
 	Control: UIControl
@@ -15,7 +16,7 @@ final class ControlSubscription<
 	
 	// MARK: - Life Cycle
 	
-	init(
+	@MainActor init(
 		subscriber: SubscriberType,
 		control: Control,
 		event: UIControl.Event

@@ -2,15 +2,21 @@ import UIKit
 
 public extension UITableView {
 	
-	/**
-	 Returns a reusable table-view cell object, configured by a specified closure and adds it to the table.
-	 String representation of _Cell_ class - used as a reuse identifier.
-	 If such an identifier has not yet been registered,
-	 this method automatically registers it for use in creating new table cells.
-	 - parameter indexPath: An index path identifying a row in the table view.
-	 - parameter configurator: The block for configure the cell.
-	 - returns: A reusable table-view cell object.
-	 */
+	/// Returns a reusable cell of the `Cell` class, configured by the given closure.
+	///
+	/// The name of the `Cell` class is used as a reuse identifier. If the identifier
+	/// has not been registered yet, the class is registered automatically.
+	///
+	/// ```swift
+	/// let cell: ProductCell = tableView.configuredCell(at: indexPath) {
+	///     $0.configure(with: products[indexPath.row])
+	/// }
+	/// ```
+	///
+	/// - Parameters:
+	///   - indexPath: The index path specifying the location of the cell.
+	///   - configurator: A closure that configures the cell.
+	/// - Returns: A reusable cell.
 	func configuredCell<Cell: UITableViewCell>(
 		at indexPath: IndexPath,
 		configurator: (Cell) -> Void
@@ -31,15 +37,15 @@ public extension UITableView {
 		)
 	}
 	
-	/**
-	 Returns a reusable table-view cell object, configured by a specified closure and adds it to the table.
-	 String representation of _Cell_ class - used as a _Nib_ name and reuse identifier.
-	 If such an identifier has not yet been registered,
-	 this method automatically registers it for use in creating new table cells.
-	 - parameter indexPath: An index path identifying a row in the table view.
-	 - parameter configurator: The block for configure the cell.
-	 - returns: A reusable table-view cell object.
-	 */
+	/// Returns a reusable cell of the `Cell` class loaded from a nib, configured by the given closure.
+	///
+	/// The name of the `Cell` class is used as a nib name and a reuse identifier. If the identifier
+	/// has not been registered yet, the nib from the main bundle is registered automatically.
+	///
+	/// - Parameters:
+	///   - indexPath: The index path specifying the location of the cell.
+	///   - configurator: A closure that configures the cell.
+	/// - Returns: A reusable cell.
 	func configuredNibCell<Cell: UITableViewCell>(
 		at indexPath: IndexPath,
 		configurator: (Cell) -> Void
@@ -63,14 +69,12 @@ public extension UITableView {
 		)
 	}
 	
-	/**
-	 Returns an empty reusable table-view cell object and adds it to the table.
-	 String representation of _UITableViewCell_ class - used as a reuse identifier.
-	 If such an identifier has not yet been registered,
-	 this method automatically registers it for use in creating new table cells.
-	 - parameter indexPath: An index path identifying a row in the table view.
-	 - returns: An empty reusable table-view cell object.
-	 */
+	/// Returns an empty reusable `UITableViewCell`.
+	///
+	/// Useful as a fallback in `tableView(_:cellForRowAt:)`.
+	///
+	/// - Parameter indexPath: The index path specifying the location of the cell.
+	/// - Returns: An empty reusable cell.
 	func configuredEmptyCell(at indexPath: IndexPath) -> UITableViewCell {
 		configuredCell(at: indexPath) { _ in }
 	}
@@ -81,6 +85,7 @@ public extension UITableView {
 
 private extension UITableView {
 	
+	/// Dequeues a cell with the given reuse identifier and configures it.
 	func cell<Cell: UITableViewCell>(
 		at indexPath: IndexPath,
 		reuseIdentifier: String,

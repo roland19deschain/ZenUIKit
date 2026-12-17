@@ -2,13 +2,13 @@ import UIKit
 
 public extension UIBezierPath {
 	
-	/**
-	Adds an arrow to the path pointing from the start point to the end point.
-	- Parameter start: Arrow start point.
-	- Parameter end: Arrow end point.
-	- Parameter lineLength: Length of pointer lines.
-	- Parameter angle: Arrow angle.
-	*/
+	/// Adds an arrow to the path pointing from the start point to the end point.
+	///
+	/// - Parameters:
+	///   - start: The start point of the arrow.
+	///   - end: The end point of the arrow (the arrowhead position).
+	///   - lineLength: The length of the arrowhead lines.
+	///   - angle: The angle between the arrow shaft and each arrowhead line, in radians.
 	func addArrow(
 		start: CGPoint,
 		end: CGPoint,

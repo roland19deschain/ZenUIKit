@@ -2,7 +2,7 @@ import UIKit
 
 public extension UIBezierPath {
 	
-	/// Returns an empty Bézier path object.
+	/// Returns a new empty Bézier path object.
 	static var empty: UIBezierPath {
 		.init()
 	}

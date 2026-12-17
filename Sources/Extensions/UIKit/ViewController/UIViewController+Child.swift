@@ -2,12 +2,12 @@ import UIKit
 
 public extension UIViewController {
 	
-	/// Adds the specified view controller as a child of the receiver,
-	/// and adds the specified view controller's view to the end of
-	/// the specified view list of subviews.
+	/// Adds the specified view controller as a child of the receiver
+	/// and pins its view to the edges of the target view.
+	///
 	/// - Parameters:
 	///   - viewController: The view controller to be added as a child.
-	///   - targetView: The view on which `viewController.view` will be placed (if `nil` than recievers `view` will be used).
+	///   - targetView: The view on which `viewController.view` will be placed (if `nil`, the receiver’s `view` is used).
 	func addChild(
 		viewController: UIViewController,
 		targetView: UIView? = nil
@@ -29,13 +29,12 @@ public extension UIViewController {
 		}
 	}
 	
-	/// Adds the specified view controller as a child of the receiver,
-	/// and adds the specified view controller's view to the end of
-	/// the specified view list of subviews.
+	/// Adds the specified view controller as a child of the receiver
+	/// and pins its view to the edges of the target view with a fade-in animation.
 	///
 	/// - Parameters:
 	///   - viewController: The view controller to be added as a child.
-	///   - targetView: The view on which `viewController.view` will be placed (if `nil` than recievers `view` will be used).
+	///   - targetView: The view on which `viewController.view` will be placed (if `nil`, the receiver’s `view` is used).
 	///   - duration: The total duration of the animations, measured in seconds.
 	///   - delay: The amount of time (measured in seconds) to wait before beginning the animations.
 	///   - completion: A block object to be executed when the animation sequence ends.
@@ -69,21 +68,21 @@ public extension UIViewController {
 		)
 	}
 	
-	/// Removes the view controller from its parent, also unlinks the
-	/// specified view controller's view from its superview and its window,
-	/// and removes it from the responder chain.
-	/// - Parameter viewController: The view controller to be removed from parent.
+	/// Removes the specified child view controller from the receiver
+	/// and its view from the view hierarchy.
+	///
+	/// - Parameter viewController: The child view controller to remove.
 	func removeChild(viewController: UIViewController) {
 		viewController.willMove(toParent: nil)
 		viewController.view.removeFromSuperview()
 		viewController.removeFromParent()
 	}
 	
-	/// Removes the view controller from its parent, also unlinks the
-	/// specified view controller's view from its superview and its window,
-	/// and removes it from the responder chain.
+	/// Removes the specified child view controller from the receiver
+	/// and its view from the view hierarchy after a fade-out animation.
+	///
 	/// - Parameters:
-	///   - viewController: The view controller to be removed from parent.
+	///   - viewController: The child view controller to remove.
 	///   - duration: The total duration of the animations, measured in seconds.
 	///   - delay: The amount of time (measured in seconds) to wait before beginning the animations.
 	///   - completion: A block object to be executed when the animation sequence ends.

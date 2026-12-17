@@ -1,6 +1,7 @@
 import UIKit
 import Combine
 
+/// A subscription that forwards taps of a bar button item to a subscriber.
 final class BarButtonItemSubscription<
 	SubscriberType: Subscriber,
 	Item: UIBarButtonItem
@@ -15,7 +16,7 @@ SubscriberType.Failure == Never {
 	
 	// MARK: - Life Cycle
 	
-	init(
+	@MainActor init(
 		subscriber: SubscriberType,
 		item: Item
 	) {

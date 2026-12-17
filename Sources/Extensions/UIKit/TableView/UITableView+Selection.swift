@@ -2,10 +2,9 @@ import UIKit
 
 public extension UITableView {
 
-	/**
-	Selects all rows in the table view.
-	- parameter animated: true if you want to animate the selection, and false if the change should be immediate.
-	*/
+	/// Selects all rows in the table view.
+	///
+	/// - Parameter animated: Specify `true` to animate the selection, `false` to make the change immediately.
 	func selectAllRows(animated: Bool = false) {
 		for section in 0..<numberOfSections {
 			for row in 0..<numberOfRows(inSection: section) {
@@ -18,10 +17,9 @@ public extension UITableView {
 		}
 	}
 	
-	/**
-	Deselects all rows in the table view.
-	- parameter animated: true if you want to animate the deselection, and false if the change should be immediate.
-	*/
+	/// Deselects all rows in the table view.
+	///
+	/// - Parameter animated: Specify `true` to animate the deselection, `false` to make the change immediately.
 	func deselectAllRows(animated: Bool = false) {
 		for section in 0..<numberOfSections {
 			for row in 0..<numberOfRows(inSection: section) {

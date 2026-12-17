@@ -4,9 +4,13 @@ import UIKit
 
 public extension UIEdgeInsets {
 	
-	/// Builds an edge instets with all values equal to 'uniform' argument.
-	/// - parameter uniform: Amount to inset (positive) for all of the edges. Value can be negative to 'outset'.
-	/// - returns: A new edge insets instance with all equal values.
+	/// Creates edge insets with the same value for all edges.
+	///
+	/// ```swift
+	/// UIEdgeInsets(uniform: 16) // top: 16, left: 16, bottom: 16, right: 16
+	/// ```
+	///
+	/// - Parameter uniform: The inset for all edges. A negative value makes an outset.
 	init(uniform: CGFloat) {
 		self.init(
 			top: uniform,
@@ -16,12 +20,15 @@ public extension UIEdgeInsets {
 		)
 	}
 	
-	
-	/// Builds an edge instets with 'left' and 'right' edges equals to 'horizontal' argument
-	/// and 'top' and 'bottom' edges equals to 'vertical' argument.
-	/// - parameter horizontal: Amount to inset (positive) for 'left' and 'right' edges. Value can be negative to 'outset'.
-	/// - parameter vertical: Amount to inset (positive) for 'top' and 'bottom' edges. Value can be negative to 'outset'.
-	/// - returns: A new edge insets instance.
+	/// Creates edge insets with horizontal and vertical values.
+	///
+	/// ```swift
+	/// UIEdgeInsets(horizontal: 20, vertical: 10) // top: 10, left: 20, bottom: 10, right: 20
+	/// ```
+	///
+	/// - Parameters:
+	///   - horizontal: The inset for the left and right edges. A negative value makes an outset.
+	///   - vertical: The inset for the top and bottom edges. A negative value makes an outset.
 	init(
 		horizontal: CGFloat,
 		vertical: CGFloat

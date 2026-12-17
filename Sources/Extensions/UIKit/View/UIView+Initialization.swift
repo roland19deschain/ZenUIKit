@@ -2,7 +2,9 @@ import UIKit
 
 public extension UIView {
 	
-	/// Initializes and returns a newly allocated view object with the specified color.
+	/// Creates a view with the specified background color.
+	///
+	/// - Parameter color: The background color of the view.
 	convenience init(color: UIColor) {
 		self.init()
 		

@@ -1,9 +1,13 @@
 import UIKit
 
+/// A navigation transition animator that pops a view controller, moving both view controllers to the right at the same time.
 public final class SynchronousPopTransitionAnimator: TransitionAnimator {
 	
 	// MARK: - Life Cycle
 	
+	/// Creates a synchronous pop animator.
+	///
+	/// - Parameter duration: The duration of the transition, in seconds.
 	public init(duration: TimeInterval = 0.3) {
 		super.init(
 			type: .navigation,

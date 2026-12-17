@@ -1,6 +1,8 @@
 import UIKit
 import ZenCoreGraphics
 
+/// A transition animator that dismisses or pops a view controller
+/// by shrinking it into the point given by the end point provider.
 public final class ScaleTransformDismissTransitionAnimator: BounceTransitionAnimator {
 	
 	// MARK: - Stored Properties
@@ -9,6 +11,13 @@ public final class ScaleTransformDismissTransitionAnimator: BounceTransitionAnim
 	
 	// MARK: - Life Cycle
 	
+	/// Creates a scale transform dismiss animator.
+	///
+	/// - Parameters:
+	///   - transitionEndPointProvider: The object that provides the point the view controller shrinks into.
+	///   - type: The kind of transition the animator is used for.
+	///   - duration: The duration of the transition, in seconds.
+	///   - dampingRatio: The damping ratio of the spring animation, from `0.0` to `1.0`.
 	public init(
 		transitionEndPointProvider: TransitionEndPointProviderProtocol,
 		type: TransitionType = .navigation,

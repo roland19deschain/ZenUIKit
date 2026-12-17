@@ -3,11 +3,10 @@ import ZenCoreGraphics
 
 public extension UIImage {
 	
-	/**
-	 Creates a image based on the receiver and scale it to the specified size.
-	 - parameter targetSize: The desired size for scaling a image.
-	 - returns: The image scaled to the specified size (the size of the image may differ from *targetSize*, to preserve the aspect ratio).
-	 */
+	/// Returns the image scaled to fit the specified size, preserving the aspect ratio.
+	///
+	/// - Parameter targetSize: The size to fit the image into.
+	/// - Returns: The scaled image. Its size may differ from `targetSize` to preserve the aspect ratio.
 	func scaled(to targetSize: CGSize) -> UIImage {
 		let scaleFactor = min(
 			targetSize.width / size.width,
@@ -26,7 +25,10 @@ public extension UIImage {
 		}
 	}
 	
-	/// Returns image resized to the specified size.
+	/// Returns the image resized to fit the specified size, preserving the aspect ratio.
+	///
+	/// - Parameter targetSize: The size to fit the image into.
+	/// - Returns: The resized image. Its size may differ from `targetSize` to preserve the aspect ratio.
 	func resized(to targetSize: CGSize) -> UIImage {
 		let imageSize = size
 		let widthRatio = targetSize.width / imageSize.width

@@ -2,7 +2,10 @@ import UIKit
 
 public extension UIBezierPath {
 	
-	/// Creates a path from the receiver stroke area, if it exist. Otherwise returns an empty path.
+	/// Returns a path that outlines the stroke area of the receiver,
+	/// using its line width, cap, join and miter limit.
+	///
+	/// Returns an empty path if the stroke area cannot be created.
 	var strokeArea: UIBezierPath {
 		guard let path = CGPath(
 			__byStroking: cgPath,

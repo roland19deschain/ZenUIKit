@@ -12,7 +12,7 @@ public extension UIColor {
 		)
 	}
 	
-	/// Return a color with random RGB and alpha values.
+	/// Returns a color with random RGB and alpha values.
 	static var transparentRandom: UIColor {
 		UIColor(
 			red: .random(in: 0...1),

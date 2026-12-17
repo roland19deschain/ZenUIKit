@@ -2,7 +2,7 @@ import UIKit
 
 public extension UIColor {
 	
-	/// Returns a _CIColor_ created using the receiver.
+	/// Returns a `CIColor` created from the receiver.
 	var coreImageColor: CIColor {
 		CIColor(color: self)
 	}
@@ -24,7 +24,9 @@ public extension UIColor {
 		)
 	}
 	
-	/// Returns the color as hexadecimal number.
+	/// Returns the RGB components of the color as a hexadecimal `0xRRGGBB` number.
+	///
+	/// The alpha component is ignored.
 	var hex: Int {
 		var red: CGFloat = 0
 		var green: CGFloat = 0
@@ -42,17 +44,21 @@ public extension UIColor {
 			| Int(blue * 255) << 0
 	}
 	
-	/// Returns the color as string with hexadecimal number.
+	/// Returns the RGB components of the color as an uppercased hexadecimal `RRGGBB` string.
+	///
+	/// ```swift
+	/// UIColor.red.hexString // "FF0000"
+	/// ```
 	var hexString: String {
 		String(format: "%06x", hex).uppercased()
 	}
 	
-	/// Returns `true` if the color is a UIKit placeholder color (e.g., UIPlaceholderColor).
+	/// Returns `true` if the color is a UIKit placeholder color (e.g., `UIPlaceholderColor`).
 	var isPlaceholder: Bool {
 		String(describing: self).contains("Placeholder")
 	}
 	
-	/// Returns `.clear` if color is placeholder (e.g., UIPlaceholderColor), otherwise returns self.
+	/// Returns `.clear` if the color is a UIKit placeholder color (e.g., `UIPlaceholderColor`), otherwise the receiver.
 	var safeColor: UIColor {
 		guard isPlaceholder else {
 			return self
@@ -60,7 +66,11 @@ public extension UIColor {
 		return .clear
 	}
 	
-	/// Returns fallback color if placeholder (e.g., UIPlaceholderColor), otherwise returns self.
+	/// Returns the fallback color if the receiver is a UIKit placeholder color (e.g., `UIPlaceholderColor`),
+	/// otherwise the receiver.
+	///
+	/// - Parameter fallback: The color to return instead of a placeholder color.
+	/// - Returns: The receiver or `fallback`.
 	func safeColor(fallback: UIColor = .clear) -> UIColor {
 		guard isPlaceholder else {
 			return self

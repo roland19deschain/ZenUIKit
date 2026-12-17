@@ -2,10 +2,12 @@ import UIKit
 
 public extension UIView {
 	
-	/// Run animated particles on the receiver, that resemble falling snowflakes.
+	/// Runs animated particles on the receiver, that resemble falling snowflakes.
+	///
 	/// - Parameters:
-	///   - image: An image used as particle body.
-	///   - colors: Variety of colors for particles (the more colors, the denser the particles will be).
+	///   - image: An image used as a particle body, or `nil` to use a white radial gradient.
+	///   - colors: The colors of the particles (the more colors, the denser the particles),
+	///     or `nil` to use ten white colors.
 	func displaySnowflakeStyleParticles(
 		image: UIImage? = nil,
 		colors: [UIColor]? = nil

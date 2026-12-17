@@ -1,9 +1,11 @@
 import UIKit
 
-public struct ImageGenerator {
+/// Generates images programmatically.
+public struct ImageGenerator: Sendable {
 	
 	// MARK: - Life Cycle
 	
+	/// Creates an image generator.
 	public init() {}
 	
 }
@@ -12,12 +14,23 @@ public struct ImageGenerator {
 
 public extension ImageGenerator {
 	
-	/// Generates an image with a radial gradient.
+	/// Generates an image with a radial gradient from the center to the edges.
+	///
+	/// The image is rendered with the scale of the main screen.
+	///
+	/// ```swift
+	/// let glow = ImageGenerator().radialGradientImage(
+	///     size: CGSize(width: 12, height: 12),
+	///     outerColor: .white.withAlphaComponent(0),
+	///     innerColor: .white
+	/// )
+	/// ```
+	///
 	/// - Parameters:
-	///   - size: Size of a image.
-	///   - outerColor: Radial gradient outer color (can be transparent).
-	///   - innerColor: Radial gradient outer color (can be transparent).
-	/// - Returns: The generated image, with a radial gradient inside.
+	///   - size: The size of the image, in points.
+	///   - outerColor: The color at the edge of the gradient (can be transparent).
+	///   - innerColor: The color at the center of the gradient (can be transparent).
+	/// - Returns: The generated image, or an empty image if the gradient cannot be created.
 	func radialGradientImage(
 		size: CGSize,
 		outerColor: UIColor,
@@ -34,7 +47,7 @@ public extension ImageGenerator {
 		return UIGraphicsImageRenderer(
 			size: size,
 			opaque: false,
-			scale: UIScreen.main.scale
+			scale: UIGraphicsImageRendererFormat.preferred().scale
 		).image { context in
 			context.cgContext.drawRadialGradient(
 				gradient,

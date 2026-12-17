@@ -1,7 +1,9 @@
 import UIKit
 
-struct GestureRecognizerFactory {
+/// Creates gesture recognizers for the `Gesture` kinds.
+@MainActor struct GestureRecognizerFactory {
 	
+	/// Returns a new gesture recognizer of the given kind.
 	func gestureRecognizer(for gesture: Gesture) -> UIGestureRecognizer {
 		switch gesture {
 		case .tap:

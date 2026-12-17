@@ -1,6 +1,7 @@
 import UIKit
 import Combine
 
+/// A subscription that forwards recognized gestures to a subscriber.
 final class GestureSubscription<SubscriberType: Subscriber>: Subscription where
 	SubscriberType.Input == UIGestureRecognizer,
 	SubscriberType.Failure == Never {
@@ -12,7 +13,7 @@ final class GestureSubscription<SubscriberType: Subscriber>: Subscription where
 	
 	// MARK: - Life Cycle
 	
-	init(
+	@MainActor init(
 		subscriber: SubscriberType,
 		gestureRecognizer: SubscriberType.Input
 	) {

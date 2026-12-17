@@ -2,10 +2,11 @@ import UIKit
 
 public extension UIImageView {
 	
-	/// Creates a transition animation for the specified image in 'cross dissolve' style.
+	/// Sets the image with a cross-dissolve animation.
+	///
 	/// - Parameters:
 	///   - newImage: The new image to be displayed in the image view.
-	///   - duration: The duration of the transition animation, measured in seconds (default value is 0.3).
+	///   - duration: The duration of the transition animation, measured in seconds.
 	///   - delay: The amount of time (measured in seconds) to wait before beginning the animations.
 	///   - completion: A block object to be executed when the animation sequence ends.
 	func animateTransition(

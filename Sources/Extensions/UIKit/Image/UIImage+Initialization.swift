@@ -3,12 +3,13 @@ import ZenCoreGraphics
 
 public extension UIImage {
 	
-	/**
-	 Initializes and returns the image object with the specified color and size.
-	 - parameter color: The color of new image.
-	 - parameter size: The size of new image (default value is width: 1, height: 1)
-	 - returns: An initialized UIImage object, or nil if the method could not draw the image.
-	 */
+	/// Creates an image filled with the specified color.
+	///
+	/// The initializer fails if the image cannot be drawn.
+	///
+	/// - Parameters:
+	///   - color: The fill color of the image.
+	///   - size: The size of the image, in pixels.
 	convenience init?(
 		color: UIColor,
 		size: CGSize = CGSize(width: 1, height: 1)

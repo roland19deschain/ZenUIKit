@@ -3,8 +3,12 @@ import UIKit
 public extension UIImage {
 	
 	/// Returns the color of the pixel at the specified position.
-	/// - Parameter position: The color of the pixel at the specified position.
-	/// - Returns: The color of the pixel at the specified position.
+	///
+	/// The image data is expected to be in the 8-bit RGBA format.
+	///
+	/// - Parameter position: The position of the pixel, in points.
+	/// - Returns: The color of the pixel, or `nil` if the position is outside the image
+	///   or the image has no bitmap data.
 	func color(at position: CGPoint) -> UIColor? {
 		guard
 			CGRect(origin: .zero, size: size).contains(position),
@@ -22,7 +26,7 @@ public extension UIImage {
 		)
 	}
 	
-	/// Returns average color of receiver.
+	/// Returns the average color of the image, or `nil` if it cannot be calculated.
 	var averageColor: UIColor? {
 		guard let inputImage = CIImage(image: self) else {
 			return nil
@@ -63,9 +67,10 @@ public extension UIImage {
 		)
 	}
 	
-	/// Fills all opaque pixels of the image with color.
-	/// - Parameter color: Fill color for image.
-	/// - Returns: The tinted picture.
+	/// Returns the image with all non-transparent pixels filled with the given color.
+	///
+	/// - Parameter color: The fill color.
+	/// - Returns: The tinted image, or the receiver if it cannot be tinted.
 	func tinted(in color: UIColor) -> UIImage {
 		let width: CGFloat = size.width * scale
 		let height: CGFloat = size.height * scale
@@ -108,7 +113,7 @@ public extension UIImage {
 		)
 	}
 	
-	/// Returns a black and white version of the image.
+	/// Returns a grayscale version of the image, or `nil` if it cannot be created.
 	var grayscaleImage: UIImage? {
 		let bitmapInfo = CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue)
 		let context = CGContext(
@@ -136,7 +141,10 @@ public extension UIImage {
 		}
 	}
 	
-	/// Removes the color variance from an image then tint it to specified color.
+	/// Returns a monochrome version of the image, tinted with the given color.
+	///
+	/// - Parameter inputColor: The color to tint the image with.
+	/// - Returns: The monochrome image, or `nil` if it cannot be created.
 	func monochromeImage(inputColor: UIColor = .gray) -> UIImage? {
 		guard
 			let currentCIImage = CIImage(image: self),

@@ -2,24 +2,35 @@ import UIKit
 
 public extension UICollectionView {
 	
-	/**
-	 Returns a reusable collection-view _SupplementaryView_ object, configured by a specified closure and adds it to the collection.
-	 String representation of _SupplementaryView_ class - used as a reuse identifier.
-	 If such an identifier has not yet been registered,
-	 this method automatically registers it for use in creating new collection supplementary views.
-	 - parameter indexPath: The index path specifying the location of the supplementary view in the collection view.
-	 - parameter kind: The kind of supplementary view to create. This value is defined by the layout object. This parameter must not be nil.
-	 - parameter configurator: The block for configure the supplementary view.
-	 - returns: A reusable supplementary view.
-	 */
+	/// Returns a reusable supplementary view of the `SupplementaryView` class, configured by the given closure.
+	///
+	/// The name of the `SupplementaryView` class is used as a reuse identifier. If the class
+	/// has not been registered for `kind` yet, it is registered automatically.
+	///
+	/// ```swift
+	/// let header: SectionHeader = collectionView.configuredSupplementaryView(
+	///     at: indexPath,
+	///     of: UICollectionView.elementKindSectionHeader
+	/// ) {
+	///     $0.title = sections[indexPath.section].title
+	/// }
+	/// ```
+	///
+	/// - Parameters:
+	///   - indexPath: The index path specifying the location of the supplementary view.
+	///   - kind: The kind of supplementary view, defined by the layout object.
+	///   - configurator: A closure that configures the supplementary view.
+	/// - Returns: A reusable supplementary view.
 	func configuredSupplementaryView<SupplementaryView: UICollectionReusableView>(
 		at indexPath: IndexPath,
 		of kind: String,
 		configurator: (SupplementaryView) -> Void
 	) -> SupplementaryView {
 		let identifier: String = SupplementaryView.reuseIdentifier
-		if !supplementaryReuseIdentifiersSet.contains(identifier) {
-			supplementaryReuseIdentifiersSet.insert(identifier)
+		// The same view class may be registered for several kinds (e.g. header and footer).
+		let registrationKey: String = "\(kind).\(identifier)"
+		if !supplementaryReuseIdentifiersSet.contains(registrationKey) {
+			supplementaryReuseIdentifiersSet.insert(registrationKey)
 			register(
 				SupplementaryView.self,
 				forSupplementaryViewOfKind: kind,
@@ -34,24 +45,27 @@ public extension UICollectionView {
 		)
 	}
 	
-	/**
-	 Returns a reusable collection-view _SupplementaryView_ object, configured by a specified closure and adds it to the collection.
-	 String representation of _SupplementaryView_ class - used as a _Nib_ name and reuse identifier.
-	 If such an identifier has not yet been registered,
-	 this method automatically registers it for use in creating new collection supplementary views.
-	 - parameter indexPath: The index path specifying the location of the supplementary view in the collection view.
-	 - parameter kind: The kind of supplementary view to create. This value is defined by the layout object. This parameter must not be nil.
-	 - parameter configurator: The block for configure the supplementary view.
-	 - returns: A reusable supplementary view.
-	 */
+	/// Returns a reusable supplementary view of the `SupplementaryView` class loaded from a nib,
+	/// configured by the given closure.
+	///
+	/// The name of the `SupplementaryView` class is used as a nib name and a reuse identifier.
+	/// If the nib has not been registered for `kind` yet, the nib from the main bundle is registered automatically.
+	///
+	/// - Parameters:
+	///   - kind: The kind of supplementary view, defined by the layout object.
+	///   - indexPath: The index path specifying the location of the supplementary view.
+	///   - configurator: A closure that configures the supplementary view.
+	/// - Returns: A reusable supplementary view.
 	func configuredNibSupplementaryView<SupplementaryView: UICollectionReusableView>(
 		of kind: String,
 		at indexPath: IndexPath,
 		configurator: (SupplementaryView) -> Void
 	) -> SupplementaryView? {
 		let identifier: String = SupplementaryView.reuseIdentifier
-		if !supplementaryReuseIdentifiersSet.contains(identifier) {
-			supplementaryReuseIdentifiersSet.insert(identifier)
+		// The same view class may be registered for several kinds (e.g. header and footer).
+		let registrationKey: String = "\(kind).\(identifier)"
+		if !supplementaryReuseIdentifiersSet.contains(registrationKey) {
+			supplementaryReuseIdentifiersSet.insert(registrationKey)
 			register(
 				UINib(
 					nibName: identifier,
@@ -69,15 +83,12 @@ public extension UICollectionView {
 		)
 	}
 	
-	/**
-	 Returns an empty reusable collection-view _UICollectionReusableView_ object and adds it to the collection.
-	 String representation of _UICollectionReusableView_ class - used as a reuse identifier.
-	 If such an identifier has not yet been registered,
-	 this method automatically registers it for use in creating new collection supplementary views.
-	 - parameter indexPath: The index path specifying the location of the supplementary view in the collection view.
-	 - parameter kind: The kind of supplementary view to create. This value is defined by the layout object. This parameter must not be nil.
-	 - returns: An empty reusable supplementary view.
-	 */
+	/// Returns an empty reusable `UICollectionReusableView`.
+	///
+	/// - Parameters:
+	///   - indexPath: The index path specifying the location of the supplementary view.
+	///   - kind: The kind of supplementary view, defined by the layout object.
+	/// - Returns: An empty reusable supplementary view.
 	func configuredEmptySupplementaryView(
 		at indexPath: IndexPath,
 		of kind: String
@@ -94,6 +105,7 @@ public extension UICollectionView {
 
 private extension UICollectionView {
 	
+	/// Dequeues a supplementary view with the given reuse identifier and configures it.
 	func supplementaryView<SupplementaryView: UICollectionReusableView>(
 		of kind: String,
 		at indexPath: IndexPath,

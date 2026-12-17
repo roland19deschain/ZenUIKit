@@ -2,7 +2,9 @@ import UIKit
 
 public extension UILabel {
 	
-	/// A Boolean value indicating whether the part of text is hidden.
+	/// A Boolean value indicating whether the text is wider than the label.
+	///
+	/// Only a single line of text is taken into account.
 	var isTruncated: Bool {
 		guard
 			let font,

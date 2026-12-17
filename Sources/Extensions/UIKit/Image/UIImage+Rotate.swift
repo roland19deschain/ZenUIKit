@@ -3,11 +3,12 @@ import ZenSwift
 
 public extension UIImage {
 	
-	/**
-	Creates a new image based on the receiver and rotate it to the specified angle.
-	- parameter radians: The image rotation angle (in radians).
-	- returns: The image based on the receiver, rotated by a specified angle
-	*/
+	/// Returns the image rotated by the specified angle.
+	///
+	/// The size of the result is enlarged to fit the whole rotated image.
+	///
+	/// - Parameter radians: The rotation angle, in radians.
+	/// - Returns: The rotated image.
 	func rotated(to radians: CGFloat) -> UIImage {
 		let rotationTransform = CGAffineTransform(rotationAngle: radians)
 		var newSize = CGRect(
@@ -40,11 +41,10 @@ public extension UIImage {
 		}
 	}
 	
-	/**
-	Creates a picture based on the receiver and rotate it in the direction of orientation.
-	- parameter orientation: The orientation for image rotation.
-	- returns: The image based on the receiver, rotated it in the direction of orientation.
-	*/
+	/// Returns the image rotated in the direction of the given orientation.
+	///
+	/// - Parameter orientation: The orientation that defines the rotation direction.
+	/// - Returns: The rotated image of the same size.
 	func rotated(to orientation: Orientation) -> UIImage {
 		UIGraphicsImageRenderer(
 			size: size,

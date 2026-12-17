@@ -2,6 +2,16 @@ import UIKit
 
 public extension UIColor {
 	
+	/// Returns a color linearly interpolated between the receiver and the given color.
+	///
+	/// ```swift
+	/// UIColor.black.linearInterpolation(to: .white, percentage: 0.5) // 50% gray
+	/// ```
+	///
+	/// - Parameters:
+	///   - color: The color to interpolate to.
+	///   - percentage: The interpolation progress, from `0.0` (the receiver) to `1.0` (`color`).
+	/// - Returns: The interpolated color.
 	func linearInterpolation(
 		to color: UIColor,
 		percentage: Double

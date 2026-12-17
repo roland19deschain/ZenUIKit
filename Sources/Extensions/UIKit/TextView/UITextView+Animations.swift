@@ -2,7 +2,8 @@ import UIKit
 
 public extension UITextView {
 	
-	/// Creates a transition animation from receivers text color to the specified new one.
+	/// Sets the text color with a cross-dissolve animation.
+	///
 	/// - Parameters:
 	///   - newColor: New text color value.
 	///   - duration: The total duration of the animations, measured in seconds.
@@ -35,7 +36,8 @@ public extension UITextView {
 		}
 	}
 	
-	/// Creates a transition animation from receivers text to the specified new one.
+	/// Sets the text with a cross-dissolve animation.
+	///
 	/// - Parameters:
 	///   - newText: New text value.
 	///   - duration: The total duration of the animations, measured in seconds.

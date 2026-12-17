@@ -1,9 +1,10 @@
 import UIKit
 
-public extension Array where Element: UIView {
+@MainActor public extension Array where Element: UIView {
 	
-	/// Equalizes width and height of all views in the array.
-	/// First view in array determines the size for all others.
+	/// Activates constraints that make all views in the array the same size as the first one.
+	///
+	/// `translatesAutoresizingMaskIntoConstraints` of all views is set to `false`.
 	func equalizeSizes() {
 		guard let first else {
 			return

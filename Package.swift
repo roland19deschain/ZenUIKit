@@ -1,10 +1,10 @@
-// swift-tools-version: 5.10
+// swift-tools-version: 6.4
 
 import PackageDescription
 
 let package = Package(
 	name: "ZenUIKit",
-	platforms: [.iOS(.v15)],
+	platforms: [.iOS(.v26)],
 	products: [
 		.library(
 			name: "ZenUIKit",
@@ -31,5 +31,5 @@ let package = Package(
 			path: "Tests/"
 		)
 	],
-	swiftLanguageVersions: [.v5]
+	swiftLanguageModes: [.v6]
 )

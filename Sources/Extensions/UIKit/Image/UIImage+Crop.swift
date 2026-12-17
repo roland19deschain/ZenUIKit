@@ -2,12 +2,10 @@ import UIKit
 
 public extension UIImage {
 	
-	/**
-	 Creates a bitmap image using the data contained within a subregion of an existing bitmap image.
-	 - parameter rect: A rectangle specifying the portion of the image to keep.
-	 If the rect parameter defines an area that is not in the image, returns original image.
-	 - returns: A subimage of the image.
-	 */
+	/// Returns an image made of the specified region of the receiver.
+	///
+	/// - Parameter rect: The region of the image to keep, in pixels of the underlying `CGImage`.
+	/// - Returns: The cropped image, or the receiver if `rect` is outside the image.
 	func cropped(to rect: CGRect) -> UIImage {
 		guard
 			let cgImage,

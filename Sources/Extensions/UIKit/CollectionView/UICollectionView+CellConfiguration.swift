@@ -2,15 +2,21 @@ import UIKit
 
 public extension UICollectionView {
 	
-	/**
-	 Returns a reusable collection-view cell object, configured by a specified closure and adds it to the collection.
-	 String representation of _Cell_ class - used as a reuse identifier.
-	 If such an identifier has not yet been registered,
-	 this method automatically registers it for use in creating new collection cells.
-	 - parameter indexPath: An index path identifying a row in the collection view.
-	 - parameter configurator: The block for configure the cell.
-	 - returns: A reusable collection-view cell object.
-	 */
+	/// Returns a reusable cell of the `Cell` class, configured by the given closure.
+	///
+	/// The name of the `Cell` class is used as a reuse identifier. If the identifier
+	/// has not been registered yet, the class is registered automatically.
+	///
+	/// ```swift
+	/// let cell: ProductCell = collectionView.configuredCell(at: indexPath) {
+	///     $0.configure(with: products[indexPath.item])
+	/// }
+	/// ```
+	///
+	/// - Parameters:
+	///   - indexPath: The index path specifying the location of the cell.
+	///   - configurator: A closure that configures the cell.
+	/// - Returns: A reusable cell.
 	func configuredCell<Cell: UICollectionViewCell>(
 		at indexPath: IndexPath,
 		configurator: (Cell) -> Void
@@ -30,15 +36,15 @@ public extension UICollectionView {
 		)
 	}
 	
-	/**
-	 Returns a reusable collection-view cell object, configured by a specified closure and adds it to the collection.
-	 String representation of _Cell_ class - used as a _Nib_ name and reuse identifier.
-	 If such an identifier has not yet been registered,
-	 this method automatically registers it for use in creating new collection cells.
-	 - parameter indexPath: An index path identifying a row in the collection view.
-	 - parameter configurator: The block for configure the cell.
-	 - returns: A reusable collection-view cell object.
-	 */
+	/// Returns a reusable cell of the `Cell` class loaded from a nib, configured by the given closure.
+	///
+	/// The name of the `Cell` class is used as a nib name and a reuse identifier. If the identifier
+	/// has not been registered yet, the nib from the main bundle is registered automatically.
+	///
+	/// - Parameters:
+	///   - indexPath: The index path specifying the location of the cell.
+	///   - configurator: A closure that configures the cell.
+	/// - Returns: A reusable cell.
 	func configuredNibCell<Cell: UICollectionViewCell>(
 		at indexPath: IndexPath,
 		configurator: (Cell) -> Void
@@ -62,14 +68,12 @@ public extension UICollectionView {
 		)
 	}
 	
-	/**
-	 Returns an empty reusable collection-view cell object and adds it to the collection.
-	 String representation of _UICollectionViewCell_ class - used as a reuse identifier.
-	 If such an identifier has not yet been registered,
-	 this method automatically registers it for use in creating new collection cells.
-	 - parameter indexPath: An index path identifying a row in the collection view.
-	 - returns: An empty reusable collection-view cell object.
-	 */
+	/// Returns an empty reusable `UICollectionViewCell`.
+	///
+	/// Useful as a fallback in `collectionView(_:cellForItemAt:)`.
+	///
+	/// - Parameter indexPath: The index path specifying the location of the cell.
+	/// - Returns: An empty reusable cell.
 	func configuredEmptyCell(at indexPath: IndexPath) -> UICollectionViewCell {
 		configuredCell(at: indexPath) { _ in }
 	}
@@ -80,6 +84,7 @@ public extension UICollectionView {
 
 private extension UICollectionView {
 	
+	/// Dequeues a cell with the given reuse identifier and configures it.
 	func cell<Cell: UICollectionViewCell>(
 		at indexPath: IndexPath,
 		reuseIdentifier: String,

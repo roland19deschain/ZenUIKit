@@ -2,11 +2,11 @@ import UIKit
 
 public extension UIBezierPath {
 	
-	/**
-	Scales the receiver correctly, keeping the center position.
-	- Parameter sx: X-axis scale.
-	- Parameter sy: Y-axis scale.
-	*/
+	/// Scales the receiver, keeping its center position.
+	///
+	/// - Parameters:
+	///   - scaleX: The factor by which to scale the x-axis.
+	///   - scaleY: The factor by which to scale the y-axis.
 	func scale(
 		x scaleX: CGFloat,
 		y scaleY: CGFloat

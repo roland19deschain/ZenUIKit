@@ -4,14 +4,13 @@ import UIKit
 
 public extension NSDirectionalEdgeInsets {
 	
-	/// Creates directional edge insets with uniform values for all edges.
-	/// - Parameter uniform: The value to use for all edges (top, leading, bottom, trailing).
+	/// Creates directional edge insets with the same value for all edges.
 	///
-	/// Example:
+	/// ```swift
+	/// NSDirectionalEdgeInsets(uniform: 16) // top: 16, leading: 16, bottom: 16, trailing: 16
 	/// ```
-	/// let insets = NSDirectionalEdgeInsets(uniform: 16)
-	/// // Results: top: 16, leading: 16, bottom: 16, trailing: 16
-	/// ```
+	///
+	/// - Parameter uniform: The value to use for all edges.
 	init(uniform: CGFloat) {
 		self.init(
 			top: uniform,
@@ -22,15 +21,14 @@ public extension NSDirectionalEdgeInsets {
 	}
 	
 	/// Creates directional edge insets with horizontal and vertical values.
-	/// - Parameters:
-	///   - horizontal: The value to use for leading and trailing edges.
-	///   - vertical: The value to use for top and bottom edges.
 	///
-	/// Example:
+	/// ```swift
+	/// NSDirectionalEdgeInsets(horizontal: 20, vertical: 10) // top: 10, leading: 20, bottom: 10, trailing: 20
 	/// ```
-	/// let insets = NSDirectionalEdgeInsets(horizontal: 20, vertical: 10)
-	/// // Results: top: 10, leading: 20, bottom: 10, trailing: 20
-	/// ```
+	///
+	/// - Parameters:
+	///   - horizontal: The value to use for the leading and trailing edges.
+	///   - vertical: The value to use for the top and bottom edges.
 	init(
 		horizontal: CGFloat,
 		vertical: CGFloat

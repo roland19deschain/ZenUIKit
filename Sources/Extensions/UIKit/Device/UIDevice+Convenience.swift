@@ -2,22 +2,22 @@ import UIKit
 
 public extension UIDevice {
 	
-	/// Returns true if the device is a iPad.
+	/// Returns `true` if the current device is an iPad.
 	static var isPad: Bool {
 		current.userInterfaceIdiom == .pad
 	}
 	
-	/// Returns true if the device is a iPhone.
+	/// Returns `true` if the current device is an iPhone.
 	static var isPhone: Bool {
 		current.userInterfaceIdiom == .phone
 	}
 	
-	/// Returns true if the device is a Apple TV.
+	/// Returns `true` if the current device is an Apple TV.
 	static var isTV: Bool {
 		current.userInterfaceIdiom == .tv
 	}
 	
-	/// Returns true if the device is a Mac.
+	/// Returns `true` if the app runs on a Mac with the Mac idiom (Mac Catalyst).
 	static var isMac: Bool {
 		if #available(iOS 14.0, *) {
 			return current.userInterfaceIdiom == .mac
@@ -26,7 +26,7 @@ public extension UIDevice {
 		}
 	}
 	
-	/// Returns true if the device is a vehicle with CarPlay.
+	/// Returns `true` if the current interface is CarPlay.
 	static var isCarPlay: Bool {
 		current.userInterfaceIdiom == .carPlay
 	}
@@ -41,9 +41,11 @@ public extension UIDevice {
 		current.orientation.isLandscape
 	}
 	
-	/// Returns the battery charge level for the device,
-	/// ranges from `0.0` (fully discharged) to `1.0` (100% charged),
-	/// `-1.0` if `UIDeviceBatteryStateUnknown`.
+	/// Returns the battery charge level of the device,
+	/// from `0.0` (fully discharged) to `1.0` (100% charged),
+	/// or `-1.0` if the battery state is unknown.
+	///
+	/// Battery monitoring is enabled temporarily if it is disabled.
 	static var currentBatteryLevel: Float {
 		if current.isBatteryMonitoringEnabled {
 			return current.batteryLevel

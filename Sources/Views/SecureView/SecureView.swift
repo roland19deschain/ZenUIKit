@@ -7,15 +7,19 @@ public final class SecureView: UIView {
 	
 	// MARK: - Stored Properties / Views
 	
+	/// The secure canvas of a `UITextField`, that hosts the protected view.
 	public let canvasView: UIView
+	/// The view hierarchy protected from screen capture.
 	public let protectedView: UIView
 
 	// MARK: - Life Cycle
 	
-	/// A view wrapper that prevents its contents from being captured in screenshots or screen recordings.
-	/// - Parameter protectedView: The view hierarchy to protect from screenshot capture.
-	/// - Returns: `SecureView` instance if protection can be applied, and `nil` if the
-	/// behavior of the `UITextField` was changed by Apple and the approach is no longer availabe.
+	/// Creates a view that protects the given view hierarchy from screen capture.
+	///
+	/// The initializer fails if the private view hierarchy of a secure `UITextField`
+	/// was changed by Apple and the approach is no longer available.
+	///
+	/// - Parameter protectedView: The view hierarchy to protect from screen capture.
 	public init?(_ protectedView: UIView) {
 		let textField = UITextField()
 		textField.isSecureTextEntry = true

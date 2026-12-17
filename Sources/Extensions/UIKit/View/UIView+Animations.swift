@@ -2,12 +2,12 @@ import UIKit
 
 public extension UIView {
 	
-	/**
-	 Animates the alpha (transparency) of the receiver (layer) from 0 to 1.
-	 - parameter delay: The amount of time (measured in seconds) to wait before beginning the animations.
-	 - parameter duration: The total duration of the animations, measured in seconds.
-	 - parameter completion: A block object to be executed when the animation sequence ends.
-	 */
+	/// Animates the opacity of the receiver’s layer from `0` to `1`.
+	///
+	/// - Parameters:
+	///   - delay: The amount of time (measured in seconds) to wait before beginning the animation.
+	///   - duration: The total duration of the animation, measured in seconds.
+	///   - completion: A closure to be executed when the animation ends.
 	func animateFadeIn(
 		delay: TimeInterval = 0,
 		duration: TimeInterval = 0.3,
@@ -39,12 +39,12 @@ public extension UIView {
 		CATransaction.commit()
 	}
 	
-	/**
-	 Animates the alpha (transparency) of the receiver (layer) from 1 to 0.
-	 - parameter delay: The amount of time (measured in seconds) to wait before beginning the animations.
-	 - parameter duration: The total duration of the animations, measured in seconds.
-	 - parameter completion: A block object to be executed when the animation sequence ends.
-	 */
+	/// Animates the opacity of the receiver’s layer from `1` to `0`.
+	///
+	/// - Parameters:
+	///   - delay: The amount of time (measured in seconds) to wait before beginning the animation.
+	///   - duration: The total duration of the animation, measured in seconds.
+	///   - completion: A closure to be executed when the animation ends.
 	func animateFadeOut(
 		delay: TimeInterval = 0,
 		duration: TimeInterval = 0.3,
@@ -76,12 +76,12 @@ public extension UIView {
 		CATransaction.commit()
 	}
 	
-	/**
-	 Animates horizontal shaking of the receiver.
-	 - parameter delay: The amount of time (measured in seconds) to wait before beginning the animations.
-	 - parameter duration: The total duration of the animations, measured in seconds.
-	 - parameter completion: A block object to be executed when the animation sequence ends.
-	 */
+	/// Animates horizontal shaking of the receiver.
+	///
+	/// - Parameters:
+	///   - delay: The amount of time (measured in seconds) to wait before beginning the animation.
+	///   - duration: The total duration of the animation, measured in seconds.
+	///   - completion: A closure to be executed when the animation ends.
 	func animateHorizontalShake(
 		delay: TimeInterval = 0,
 		duration: TimeInterval = 0.6,
@@ -119,13 +119,13 @@ public extension UIView {
 		CATransaction.commit()
 	}
 	
-	/**
-	 Animates scale pulse of the receiver.
-	 - parameter delay: The amount of time (measured in seconds) to wait before beginning the animations.
-	 - parameter duration: The total duration of the animations, measured in seconds.
-	 - parameter scale: The factor by which to scale the x and y axis of the receiver layer.
-	 - parameter completion: A block object to be executed when the animation sequence ends.
-	 */
+	/// Animates a scale pulse of the receiver: it grows to `scale` and returns back.
+	///
+	/// - Parameters:
+	///   - delay: The amount of time (measured in seconds) to wait before beginning the animation.
+	///   - duration: The total duration of the animation, measured in seconds.
+	///   - scale: The factor by which to scale the x-axis and y-axis of the receiver’s layer.
+	///   - completion: A closure to be executed when the animation ends.
 	func animatePulse(
 		delay: TimeInterval = 0,
 		duration: TimeInterval = 0.4,

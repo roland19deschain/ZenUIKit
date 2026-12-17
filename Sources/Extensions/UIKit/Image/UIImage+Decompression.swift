@@ -2,9 +2,11 @@ import UIKit
 
 public extension UIImage {
 	
-	/**
-	 Returns an image decompressed by redrawing it in graphics context.
-	 */
+	/// Returns the image decompressed by redrawing it in a bitmap context,
+	/// or the receiver if it cannot be redrawn.
+	///
+	/// Decompressing in advance (e.g. on a background queue) avoids
+	/// decoding the image on the main thread during rendering.
 	var decompressed: UIImage {
 		guard
 			let cgImage,

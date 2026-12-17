@@ -2,7 +2,8 @@ import UIKit
 
 public extension UIButton {
 	
-	/// Sets the title to use animated, for the specified state.
+	/// Sets the title for the specified state with a cross-dissolve animation.
+	///
 	/// - Parameters:
 	///   - title: The title to use for the specified state.
 	///   - state: The state that uses the specified title. `UIControl.State` describes the possible values.

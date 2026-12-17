@@ -2,14 +2,19 @@ import UIKit
 
 public extension UITableView {
 	
-	/**
-	Returns a reusable table-view header / footer object, configured by a specified closure and adds it to the table.
-	String representation of _Header / Footer_ class - used as a reuse identifier.
-	If such an identifier has not yet been registered,
-	this method automatically registers it for use in creating new table headers and footers.
-	- parameter configurator: The block for configure the header / footer.
-	- returns: A reusable table-view header / footer object.
-	*/
+	/// Returns a reusable header or footer view of the `HeaderFooter` class, configured by the given closure.
+	///
+	/// The name of the `HeaderFooter` class is used as a reuse identifier. If the identifier
+	/// has not been registered yet, the class is registered automatically.
+	///
+	/// ```swift
+	/// let header: SectionHeader = tableView.configuredHeaderFooter {
+	///     $0.title = sections[section].title
+	/// }
+	/// ```
+	///
+	/// - Parameter configurator: A closure that configures the header or footer view.
+	/// - Returns: A reusable header or footer view.
 	func configuredHeaderFooter<HeaderFooter: UITableViewHeaderFooterView>(
 		configurator: (HeaderFooter) -> Void
 	) -> HeaderFooter {
@@ -28,14 +33,14 @@ public extension UITableView {
 		)
 	}
 	
-	/**
-	Returns a reusable table-view header / footer object, configured by a specified closure and adds it to the table.
-	String representation of _Header / Footer_ class - used as a _Nib_ name and reuse identifier.
-	If such an identifier has not yet been registered,
-	this method automatically registers it for use in creating new table headers and footers.
-	- parameter configurator: The block for configure the header / footer.
-	- returns: A reusable table-view header / footer object.
-	*/
+	/// Returns a reusable header or footer view of the `HeaderFooter` class loaded from a nib,
+	/// configured by the given closure.
+	///
+	/// The name of the `HeaderFooter` class is used as a nib name and a reuse identifier. If the identifier
+	/// has not been registered yet, the nib from the main bundle is registered automatically.
+	///
+	/// - Parameter configurator: A closure that configures the header or footer view.
+	/// - Returns: A reusable header or footer view.
 	func configuredNibHeaderFooter<HeaderFooter: UITableViewHeaderFooterView>(
 		configurator: (HeaderFooter) -> Void
 	) -> HeaderFooter? {
@@ -56,13 +61,7 @@ public extension UITableView {
 		)
 	}
 	
-	/**
-	Returns an empty reusable table-view header / footer object and adds it to the table.
-	String representation of _UITableViewHeaderFooterView_ class - used as a reuse identifier.
-	If such an identifier has not yet been registered,
-	this method automatically registers it for use in creating new table headers and footers.
-	- returns: An empty reusable table-view header / footer object.
-	*/
+	/// Returns an empty reusable `UITableViewHeaderFooterView`.
 	var configuredEmptyHeaderFooter: UITableViewHeaderFooterView {
 		configuredHeaderFooter { _ in }
 	}
@@ -73,6 +72,7 @@ public extension UITableView {
 
 private extension UITableView {
 	
+	/// Dequeues a header or footer view with the given reuse identifier and configures it.
 	func headerFooter<HeaderFooter: UITableViewHeaderFooterView>(
 		reuseIdentifier: String,
 		configurator: (HeaderFooter) -> Void

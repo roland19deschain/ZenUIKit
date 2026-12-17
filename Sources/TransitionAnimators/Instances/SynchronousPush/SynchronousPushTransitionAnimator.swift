@@ -1,9 +1,13 @@
 import UIKit
 
+/// A navigation transition animator that pushes a view controller, moving both view controllers to the left at the same time.
 public final class SynchronousPushTransitionAnimator: TransitionAnimator {
 	
 	// MARK: - Life Cycle
 	
+	/// Creates a synchronous push animator.
+	///
+	/// - Parameter duration: The duration of the transition, in seconds.
 	public init(duration: TimeInterval = 0.3) {
 		super.init(
 			type: .navigation,

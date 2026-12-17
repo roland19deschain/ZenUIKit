@@ -2,15 +2,14 @@ import UIKit
 
 public extension UINavigationController {
 	
-	/// Pushes a view controller onto the receiver’s stack and updates the display.
+	/// Pushes a view controller onto the receiver’s stack and calls the completion
+	/// handler when the transition ends.
+	///
 	/// - Parameters:
 	///   - viewController: The view controller to push onto the stack.
-	///   This object cannot be a tab bar controller. If the view controller is already on the navigation stack,
-	///   this method throws an exception.
-	///   - animated: Specify _true_ to animate the transition or _false_ if you do not want
-	///   the transition to be animated. You might specify _false_ if you are
-	///   setting up the navigation controller at launch time.
-	///   - completion: The closure to be executed at the end of the animation.
+	///     It cannot be a tab bar controller or a view controller that is already on the stack.
+	///   - animated: Specify `true` to animate the transition.
+	///   - completion: The closure to be executed at the end of the transition.
 	func push(
 		viewController: UIViewController,
 		animated: Bool,
@@ -31,9 +30,11 @@ public extension UINavigationController {
 		}
 	}
 	
-	/// Pops the top view controller from the navigation stack and updates the display.
+	/// Pops the top view controller from the navigation stack and calls the completion
+	/// handler when the transition ends.
+	///
 	/// - Parameters:
-	///   - animated: Set this value to _true_ to animate the transition.
+	///   - animated: Specify `true` to animate the transition.
 	///   - completion: The closure to be executed at the end of the animation.
 	/// - Returns: The view controller that was popped from the stack.
 	@discardableResult func popViewController(
@@ -47,17 +48,14 @@ public extension UINavigationController {
 		return viewController
 	}
 	
-	/// Replaces the view controllers currently managed by the navigation controller
-	/// with the specified items.
+	/// Replaces the view controllers managed by the navigation controller with the specified ones
+	/// and calls the completion handler when the transition ends.
+	///
 	/// - Parameters:
-	///   - viewControllers: The view controllers to place in the stack.
-	///   The front-to-back order of the controllers in this array represents the new bottom-to-top
-	///   order of the controllers in the navigation stack. Thus, the last item added to the array
-	///   becomes the top item of the navigation stack.
-	///   - animated: If true, animate the pushing or popping of the top view controller.
-	///   If false, replace the view controllers without any animations.
-	///   - completion: The block to execute after the view controller is dismissed.
-	///   This block has no return value and takes no parameters.
+	///   - viewControllers: The view controllers to place in the stack, from bottom to top.
+	///     The last view controller becomes the top item of the navigation stack.
+	///   - animated: Specify `true` to animate the pushing or popping of the top view controller.
+	///   - completion: The closure to be executed at the end of the transition.
 	func set(
 		viewControllers: [UIViewController],
 		animated: Bool,

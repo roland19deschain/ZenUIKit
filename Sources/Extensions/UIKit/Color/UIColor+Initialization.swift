@@ -3,13 +3,18 @@ import ZenSwift
 
 public extension UIColor {
 	
-	/**
-	Creates a color object using the specified opacity and string with hexadecimal number.
-	- parameter hex: The string with hexadecimal number to build color.
-	- parameter alpha: The opacity value of the color object, specified as a value from 0.0 to 1.0.
-	Alpha values below 0.0 are interpreted as 0.0, and values above 1.0 are interpreted as 1.0.
-	- returns: The color object or _nil_ if it is impossible to extract a number from a string.
-	*/
+	/// Creates a color from a hexadecimal string and the specified opacity.
+	///
+	/// The string must contain only hexadecimal digits, without a `#` or `0x` prefix.
+	/// The initializer fails if the string is not a hexadecimal number.
+	///
+	/// ```swift
+	/// UIColor(hex: "FF8800") // orange
+	/// ```
+	///
+	/// - Parameters:
+	///   - string: The string with a hexadecimal `RRGGBB` number.
+	///   - alpha: The opacity value of the color, from `0.0` to `1.0`.
 	convenience init?(
 		hex string: String,
 		alpha: CGFloat = 1
@@ -23,13 +28,15 @@ public extension UIColor {
 		)
 	}
 	
-	/**
-	Creates a color object using the specified opacity and hexadecimal number.
-	- parameter hex: The hexadecimal number to build color.
-	- parameter alpha: The opacity value of the color object, specified as a value from 0.0 to 1.0.
-	Alpha values below 0.0 are interpreted as 0.0, and values above 1.0 are interpreted as 1.0.
-	- returns: The color object.
-	*/
+	/// Creates a color from a hexadecimal number and the specified opacity.
+	///
+	/// ```swift
+	/// UIColor(hex: 0xFF8800) // orange
+	/// ```
+	///
+	/// - Parameters:
+	///   - hex: The hexadecimal `0xRRGGBB` number.
+	///   - alpha: The opacity value of the color, from `0.0` to `1.0`.
 	convenience init(
 		hex: Int,
 		alpha: CGFloat = 1

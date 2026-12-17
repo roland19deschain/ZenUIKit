@@ -9,6 +9,15 @@ extension UIBarButtonItem: CombineCompatible {}
 
 public extension CombineCompatible where Self: UIBarButtonItem {
 	
+	/// A publisher that emits the bar button item each time it is tapped.
+	///
+	/// ```swift
+	/// doneButton.tapPublisher
+	///     .sink { _ in viewModel.save() }
+	///     .store(in: &cancellables)
+	/// ```
+	///
+	/// - Note: Subscribing replaces the item's `target` and `action`.
 	var tapPublisher: AnyPublisher<Self, Never> {
 		BarButtonItemPublisher(item: self).eraseToAnyPublisher()
 	}

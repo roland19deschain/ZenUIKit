@@ -2,10 +2,9 @@ import UIKit
 
 public extension UIBezierPath {
 	
-	/**
-	Rotate the receiver correctly, keeping the center position.
-	- Parameter rotate: The angle, in radians.
-	*/
+	/// Rotates the receiver by the given angle, keeping its center position.
+	///
+	/// - Parameter angle: The rotation angle, in radians.
 	func rotate(to angle: CGFloat) {
 		let oBox = cgPath.boundingBoxOfPath
 		

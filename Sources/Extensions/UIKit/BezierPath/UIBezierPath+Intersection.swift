@@ -2,12 +2,12 @@ import UIKit
 
 public extension UIBezierPath {
 	
-	/**
-	Returns a path, which is an intersection of the receiver and the argument.
-	- Parameter shape: The path, which will be combined with the receiver to find the intersection.
-	- Returns: A path, which is an intersection of the receiver and the argument, if it exist.
-	Otherwise returns an empty path.
-	*/
+	/// Returns a path, which is an intersection of the receiver and the given path.
+	///
+	/// - Important: Must be called inside a drawing context (e.g. in `draw(_:)`),
+	///   the receiver is added as a clipping path of the current context.
+	/// - Parameter shape: The path to intersect with the receiver.
+	/// - Returns: The intersection path, or an empty path if there is no current graphics context.
 	func intersection(
 		with shape: UIBezierPath
 	) -> UIBezierPath {
