@@ -13,8 +13,8 @@ let package = Package(
 		)
 	],
 	dependencies: [
-		.package(url: "https://github.com/roland19deschain/ZenSwift", from: "2.1.15"),
-		.package(url: "https://github.com/roland19deschain/ZenCoreGraphics", from: "2.0.2")
+		.package(url: "https://github.com/roland19deschain/ZenSwift", from: "3.0.0"),
+		.package(url: "https://github.com/roland19deschain/ZenCoreGraphics", from: "3.0.0")
 	],
 	targets: [
 		.target(

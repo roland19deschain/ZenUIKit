@@ -1,13 +1,13 @@
 {
-  "originHash" : "f7d374af9f09a883db76fffef2d2e01bc85a680acae56d786ff7a98b73000505",
+  "originHash" : "8e931ebce9534b91a7c96f42101aa415a037a8f6045c6004f3846243b5d317c7",
   "pins" : [
     {
       "identity" : "zencoregraphics",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/roland19deschain/ZenCoreGraphics",
       "state" : {
-        "revision" : "4c75675c610163a47efbb0bfaa14882eb6d2b3e0",
-        "version" : "2.0.2"
+        "revision" : "059e01f9882043dee6812d6d9623b8856a826358",
+        "version" : "3.0.0"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/roland19deschain/ZenSwift",
       "state" : {
-        "revision" : "8e7a22dab37347f8bb3a4faafc5dda5967349047",
-        "version" : "2.1.15"
+        "revision" : "fd725b8152552c3a8e1fbb623e62fb81d778aa3e",
+        "version" : "3.0.0"
       }
     }
   ],
