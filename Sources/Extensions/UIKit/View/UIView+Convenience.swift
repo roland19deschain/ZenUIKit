@@ -25,20 +25,23 @@ public extension UIView {
 		guard !isFirstResponder else {
 			return self
 		}
-		return subviews.first {
-			$0.currentFirstResponder != nil
+		for subview in subviews {
+			if let firstResponder = subview.currentFirstResponder {
+				return firstResponder
+			}
 		}
+		return nil
 	}
 	
 	/// Returns an image of the complete view hierarchy, as it is visible on the screen.
 	var snapshot: UIImage? {
 		UIGraphicsImageRenderer(
-			size: frame.size,
+			size: bounds.size,
 			opaque: false,
 			scale: traitCollection.displayScale
 		).image { _ in
 			drawHierarchy(
-				in: frame,
+				in: bounds,
 				afterScreenUpdates: true
 			)
 		}

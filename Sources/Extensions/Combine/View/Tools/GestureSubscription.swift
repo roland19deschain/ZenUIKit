@@ -2,7 +2,10 @@ import UIKit
 import Combine
 
 /// A subscription that forwards recognized gestures to a subscriber.
-final class GestureSubscription<SubscriberType: Subscriber>: Subscription where
+///
+/// Inherits `NSObject`, like `ControlSubscription`, so that it is safe
+/// to bridge it to Objective-C as a target.
+final class GestureSubscription<SubscriberType: Subscriber>: NSObject, Subscription where
 	SubscriberType.Input == UIGestureRecognizer,
 	SubscriberType.Failure == Never {
 	
@@ -19,6 +22,8 @@ final class GestureSubscription<SubscriberType: Subscriber>: Subscription where
 	) {
 		self.subscriber = subscriber
 		self.gestureRecognizer = gestureRecognizer
+		
+		super.init()
 		
 		gestureRecognizer.addTarget(
 			self,

@@ -2,6 +2,9 @@ import UIKit
 import Combine
 
 /// A subscription that forwards taps of a bar button item to a subscriber.
+///
+/// A bar button item has a single target, so all subscriptions of an item
+/// are registered in its shared `BarButtonItemTapDispatcher`.
 final class BarButtonItemSubscription<
 	SubscriberType: Subscriber,
 	Item: UIBarButtonItem
@@ -23,8 +26,13 @@ SubscriberType.Failure == Never {
 		self.subscriber = subscriber
 		self.item = item
 		
-		item.target = self
-		item.action = #selector(eventHandler)
+		BarButtonItemTapDispatcher.dispatcher(for: item).add { [weak self] in
+			guard let self else {
+				return false
+			}
+			handleTap()
+			return true
+		}
 	}
 	
 	// MARK: - Subscription
@@ -39,7 +47,7 @@ SubscriberType.Failure == Never {
 	
 	// MARK: - Actions
 	
-	@objc private func eventHandler() {
+	private func handleTap() {
 		_ = subscriber?.receive(item)
 	}
 	

@@ -4,25 +4,59 @@ public extension UIImage {
 	
 	/// Returns the color of the pixel at the specified position.
 	///
-	/// The image data is expected to be in the 8-bit RGBA format.
+	/// The position is in points of the displayed image: the image scale
+	/// and orientation are taken into account. Any pixel format is supported.
 	///
 	/// - Parameter position: The position of the pixel, in points.
-	/// - Returns: The color of the pixel, or `nil` if the position is outside the image
-	///   or the image has no bitmap data.
+	/// - Returns: The color of the pixel, or `nil` if the position is outside the image.
 	func color(at position: CGPoint) -> UIColor? {
-		guard
-			CGRect(origin: .zero, size: size).contains(position),
-			let pixelData = cgImage?.dataProvider?.data
-		else {
+		guard CGRect(origin: .zero, size: size).contains(position) else {
 			return nil
 		}
-		let data: UnsafePointer<UInt8> = CFDataGetBytePtr(pixelData)
-		let pixelInfo: Int = ((Int(size.width) * Int(position.y)) + Int(position.x)) * 4
+		// Draw the image into a 1×1 pixel RGBA bitmap,
+		// so that the requested pixel lands on the only pixel of the bitmap.
+		var pixel: [UInt8] = [0, 0, 0, 0]
+		let isDrawn: Bool = pixel.withUnsafeMutableBytes { buffer in
+			guard let context = CGContext(
+				data: buffer.baseAddress,
+				width: 1,
+				height: 1,
+				bitsPerComponent: 8,
+				bytesPerRow: 4,
+				space: CGColorSpaceCreateDeviceRGB(),
+				bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+			) else {
+				return false
+			}
+			context.interpolationQuality = .none
+			// UIKit drawing uses the top-left origin.
+			context.translateBy(x: 0, y: 1)
+			context.scaleBy(x: scale, y: -scale)
+			UIGraphicsPushContext(context)
+			draw(
+				at: CGPoint(
+					x: -floor(position.x * scale) / scale,
+					y: -floor(position.y * scale) / scale
+				),
+				blendMode: .copy,
+				alpha: 1
+			)
+			UIGraphicsPopContext()
+			return true
+		}
+		guard isDrawn else {
+			return nil
+		}
+		let alpha = CGFloat(pixel[3]) / 255
+		// Unpremultiply the color components.
+		let unpremultiplied: (UInt8) -> CGFloat = { component in
+			alpha > 0 ? min(CGFloat(component) / 255 / alpha, 1) : 0
+		}
 		return UIColor(
-			red: CGFloat(data[pixelInfo]) / 255,
-			green: CGFloat(data[pixelInfo + 1]) / 255,
-			blue: CGFloat(data[pixelInfo + 2]) / 255,
-			alpha: CGFloat(data[pixelInfo + 3]) / 255
+			red: unpremultiplied(pixel[0]),
+			green: unpremultiplied(pixel[1]),
+			blue: unpremultiplied(pixel[2]),
+			alpha: alpha
 		)
 	}
 	

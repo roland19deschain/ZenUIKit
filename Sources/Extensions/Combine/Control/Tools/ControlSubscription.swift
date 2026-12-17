@@ -2,10 +2,13 @@ import UIKit
 import Combine
 
 /// A subscription that forwards control events to a subscriber.
+///
+/// Inherits `NSObject`, because UIKit exposes control targets
+/// as `AnyHashable` (`UIControl.allTargets`) by bridging them to `NSObject`.
 final class ControlSubscription<
 	SubscriberType: Subscriber,
 	Control: UIControl
->: Subscription where
+>: NSObject, Subscription where
 	SubscriberType.Input == Control,
 	SubscriberType.Failure == Never {
 	
@@ -23,6 +26,8 @@ final class ControlSubscription<
 	) {
 		self.subscriber = subscriber
 		self.control = control
+		
+		super.init()
 		
 		control.addTarget(
 			self,

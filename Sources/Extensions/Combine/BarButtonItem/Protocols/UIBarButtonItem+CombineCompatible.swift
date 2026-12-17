@@ -18,6 +18,7 @@ public extension CombineCompatible where Self: UIBarButtonItem {
 	/// ```
 	///
 	/// - Note: Subscribing replaces the item's `target` and `action`.
+	///   Several subscriptions to the same item receive every tap.
 	var tapPublisher: AnyPublisher<Self, Never> {
 		BarButtonItemPublisher(item: self).eraseToAnyPublisher()
 	}
