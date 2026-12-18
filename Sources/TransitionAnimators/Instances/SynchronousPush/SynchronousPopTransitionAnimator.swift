@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A navigation transition animator that pops a view controller, moving both view controllers to the right at the same time.
@@ -59,3 +60,4 @@ public final class SynchronousPopTransitionAnimator: TransitionAnimator {
 	}
 	
 }
+#endif

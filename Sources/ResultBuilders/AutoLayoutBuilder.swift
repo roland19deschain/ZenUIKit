@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A result builder that collects layout constraints and arrays of constraints
@@ -48,3 +49,4 @@ import UIKit
 	}
 	
 }
+#endif

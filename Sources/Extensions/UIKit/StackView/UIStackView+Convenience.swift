@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 public extension UIStackView {
@@ -29,3 +30,4 @@ public extension UIStackView {
 	}
 	
 }
+#endif

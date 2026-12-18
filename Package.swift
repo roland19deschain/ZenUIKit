@@ -4,7 +4,17 @@ import PackageDescription
 
 let package = Package(
 	name: "ZenUIKit",
-	platforms: [.iOS(.v26)],
+	// The library uses UIKit and is built for iOS, including Mac Catalyst and Mac (Designed for iPad).
+	// The other platforms are declared with the minimum versions of the dependencies, so that the package
+	// still builds for them (for example, for the default "My Mac" destination of Xcode) as an empty module.
+	platforms: [
+		.iOS(.v26),
+		.macCatalyst(.v26),
+		.macOS(.v26),
+		.tvOS(.v26),
+		.watchOS(.v26),
+		.visionOS(.v26)
+	],
 	products: [
 		.library(
 			name: "ZenUIKit",

@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 public extension UILayoutPriority {
@@ -13,3 +14,4 @@ public extension UILayoutPriority {
 	}
 
 }
+#endif

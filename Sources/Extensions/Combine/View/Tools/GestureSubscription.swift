@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import Combine
 
@@ -48,3 +49,4 @@ final class GestureSubscription<SubscriberType: Subscriber>: NSObject, Subscript
 	}
 	
 }
+#endif

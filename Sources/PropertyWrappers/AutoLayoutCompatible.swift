@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A property wrapper that prepares a view for Auto Layout by setting
@@ -24,3 +25,4 @@ import UIKit
 	}
 
 }
+#endif

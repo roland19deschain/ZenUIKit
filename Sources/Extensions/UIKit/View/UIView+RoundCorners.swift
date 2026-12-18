@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 // MARK: - BezierPath
@@ -92,3 +93,4 @@ public extension UIView {
 	}
 	
 }
+#endif

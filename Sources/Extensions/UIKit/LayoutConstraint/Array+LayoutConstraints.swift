@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 @MainActor public extension Array where Element: NSLayoutConstraint {
@@ -33,3 +34,4 @@ import UIKit
 	}
 	
 }
+#endif

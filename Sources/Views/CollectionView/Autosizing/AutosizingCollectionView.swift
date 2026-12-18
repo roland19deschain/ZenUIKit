@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// `UICollectionView` defining its actual size (aka `intrinsicContentSize`) as the size of its contents.
@@ -50,3 +51,4 @@ private extension AutosizingCollectionView {
 	}
 	
 }
+#endif

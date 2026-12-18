@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 public extension UIColor {
@@ -79,3 +80,4 @@ public extension UIColor {
 	}
 	
 }
+#endif

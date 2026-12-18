@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A base class for view controller transition animators.
@@ -49,3 +50,4 @@ extension TransitionAnimator: UIViewControllerAnimatedTransitioning {
 	) {}
 	
 }
+#endif

@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 public extension UILabel {
@@ -71,3 +72,4 @@ public extension UILabel {
 	}
 	
 }
+#endif

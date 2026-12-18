@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A type that provides a group of layout constraints for `AutoLayoutBuilder`.
@@ -26,3 +27,4 @@ extension Array: LayoutGroupProtocol where Element: NSLayoutConstraint {
 	}
 
 }
+#endif

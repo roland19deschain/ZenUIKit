@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A transition animator that presents or pushes a view controller
@@ -74,3 +75,4 @@ public final class ScaleTransformPresentTransitionAnimator: BounceTransitionAnim
 	}
 	
 }
+#endif

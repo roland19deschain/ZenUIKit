@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 extension UITableView {
@@ -52,3 +53,4 @@ private extension UITableView {
 	}
 	
 }
+#endif

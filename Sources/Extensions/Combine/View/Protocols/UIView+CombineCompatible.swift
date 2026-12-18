@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import Combine
 
@@ -256,3 +257,4 @@ private extension CombineCompatible where Self: UIView {
 	}
 	
 }
+#endif

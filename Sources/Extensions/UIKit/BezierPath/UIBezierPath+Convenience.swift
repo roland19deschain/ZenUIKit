@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 public extension UIBezierPath {
@@ -8,3 +9,4 @@ public extension UIBezierPath {
 	}
 	
 }
+#endif

@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 public extension NSLayoutConstraint {
@@ -51,3 +52,4 @@ public extension NSLayoutConstraint {
 	}
 
 }
+#endif

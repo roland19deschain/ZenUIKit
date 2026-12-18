@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 public extension UIGraphicsImageRenderer {
@@ -43,3 +44,4 @@ public extension UIGraphicsImageRenderer {
 	}
 	
 }
+#endif

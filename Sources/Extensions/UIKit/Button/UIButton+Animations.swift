@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 public extension UIButton {
@@ -52,3 +53,4 @@ public extension UIButton {
 	}
 	
 }
+#endif

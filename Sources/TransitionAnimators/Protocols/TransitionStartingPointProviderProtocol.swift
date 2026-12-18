@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A type that provides the point a view controller grows from
@@ -13,3 +14,4 @@ import UIKit
 	) -> CGPoint
 	
 }
+#endif

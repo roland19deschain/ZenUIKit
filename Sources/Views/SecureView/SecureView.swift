@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A view wrapper that prevents its contents from being captured in screenshots or screen recordings.
@@ -58,3 +59,4 @@ private extension SecureView {
 	}
 	
 }
+#endif

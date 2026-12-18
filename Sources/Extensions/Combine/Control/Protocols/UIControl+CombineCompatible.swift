@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import Combine
 
@@ -40,3 +41,4 @@ public extension CombineCompatible where Self: UIControl {
 	}
 	
 }
+#endif

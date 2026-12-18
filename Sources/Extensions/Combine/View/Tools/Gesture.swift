@@ -1,3 +1,4 @@
+#if os(iOS)
 import Foundation
 
 /// A kind of gesture recognizer created by `GestureRecognizerFactory`.
@@ -9,3 +10,4 @@ enum Gesture: Sendable {
 	case pinch
 	case screenEdgePan
 }
+#endif

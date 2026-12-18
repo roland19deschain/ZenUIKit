@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A navigation transition animator that pushes a view controller, moving both view controllers to the left at the same time.
@@ -57,3 +58,4 @@ public final class SynchronousPushTransitionAnimator: TransitionAnimator {
 	}
 	
 }
+#endif

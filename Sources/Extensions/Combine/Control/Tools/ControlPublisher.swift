@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import Combine
 
@@ -44,3 +45,4 @@ struct ControlPublisher<Control: UIControl>: Publisher {
 	}
 	
 }
+#endif

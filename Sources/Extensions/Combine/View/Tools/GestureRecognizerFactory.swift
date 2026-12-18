@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// Creates gesture recognizers for the `Gesture` kinds.
@@ -22,3 +23,4 @@ import UIKit
 	}
 	
 }
+#endif

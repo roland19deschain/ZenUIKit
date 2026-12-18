@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import Combine
 
@@ -38,3 +39,4 @@ struct BarButtonItemPublisher<Item: UIBarButtonItem>: Combine.Publisher {
 	}
 	
 }
+#endif

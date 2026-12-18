@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import Combine
 
@@ -24,3 +25,4 @@ public extension CombineCompatible where Self: UIBarButtonItem {
 	}
 	
 }
+#endif

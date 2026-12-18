@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A visual effect view with an adjustable effect intensity.
@@ -102,3 +103,4 @@ private extension VisualEffectView {
 	}
 	
 }
+#endif

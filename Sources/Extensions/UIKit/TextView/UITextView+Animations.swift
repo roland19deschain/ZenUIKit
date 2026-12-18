@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 public extension UITextView {
@@ -71,3 +72,4 @@ public extension UITextView {
 	}
 	
 }
+#endif

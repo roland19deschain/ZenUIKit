@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 @MainActor public extension Array where Element: UIView {
@@ -21,3 +22,4 @@ import UIKit
 	}
 	
 }
+#endif

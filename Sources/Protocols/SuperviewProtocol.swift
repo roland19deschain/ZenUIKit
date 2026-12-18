@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A marker protocol that adds methods for adding subviews together with their constraints.
@@ -44,3 +45,4 @@ public extension SuperviewProtocol where Self: UIView {
 	}
 
 }
+#endif

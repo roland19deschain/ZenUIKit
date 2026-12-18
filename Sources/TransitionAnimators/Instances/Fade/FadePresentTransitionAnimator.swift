@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A transition animator that presents or pushes a view controller by fading it in.
@@ -29,3 +30,4 @@ public final class FadePresentTransitionAnimator: TransitionAnimator {
 	}
 	
 }
+#endif

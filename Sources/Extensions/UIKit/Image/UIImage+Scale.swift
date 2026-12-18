@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import ZenCoreGraphics
 
@@ -55,3 +56,4 @@ public extension UIImage {
 	}
 	
 }
+#endif

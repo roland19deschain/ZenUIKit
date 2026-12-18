@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 public extension CGRect {
@@ -12,3 +13,4 @@ public extension CGRect {
 	}
 	
 }
+#endif

@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A view that draws an axial (linear) gradient.
@@ -134,3 +135,4 @@ private extension AxialGradientView {
 	}
 
 }
+#endif

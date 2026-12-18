@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import ZenSwift
 
@@ -84,3 +85,4 @@ public extension UIImage {
 	}
 	
 }
+#endif

@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import Combine
 
@@ -55,3 +56,4 @@ struct GesturePublisher: Publisher {
 	}
 	
 }
+#endif

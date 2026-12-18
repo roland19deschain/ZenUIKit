@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 // MARK: - Life Cycle
@@ -58,3 +59,4 @@ public extension NSDirectionalEdgeInsets {
 	}
 	
 }
+#endif

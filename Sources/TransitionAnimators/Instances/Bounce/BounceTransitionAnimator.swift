@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A base class for transition animators that use a spring (bounce) animation.
@@ -30,3 +31,4 @@ public class BounceTransitionAnimator: TransitionAnimator {
 	}
 	
 }
+#endif

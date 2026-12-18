@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import Combine
 
@@ -53,3 +54,4 @@ final class ControlSubscription<
 	}
 	
 }
+#endif

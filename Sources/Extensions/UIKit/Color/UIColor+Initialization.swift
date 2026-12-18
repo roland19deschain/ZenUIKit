@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import ZenSwift
 
@@ -50,3 +51,4 @@ public extension UIColor {
 	}
 	
 }
+#endif

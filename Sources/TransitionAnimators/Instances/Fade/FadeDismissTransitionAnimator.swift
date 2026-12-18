@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A transition animator that dismisses or pops a view controller by fading it out.
@@ -35,3 +36,4 @@ public final class FadeDismissTransitionAnimator: TransitionAnimator {
 	}
 	
 }
+#endif

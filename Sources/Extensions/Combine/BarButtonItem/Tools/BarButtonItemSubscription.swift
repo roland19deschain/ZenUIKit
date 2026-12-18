@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import Combine
 
@@ -52,3 +53,4 @@ SubscriberType.Failure == Never {
 	}
 	
 }
+#endif

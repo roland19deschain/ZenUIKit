@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 public extension UIView {
@@ -48,3 +49,4 @@ public extension UIView {
 	}
 	
 }
+#endif

@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 // MARK: - Constraints / Bounds
@@ -455,3 +456,4 @@ public extension UIView {
 	}
 	
 }
+#endif

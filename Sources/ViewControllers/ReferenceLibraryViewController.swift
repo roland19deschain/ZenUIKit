@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// A `UIReferenceLibraryViewController` that calls a closure when it is dismissed.
@@ -20,3 +21,4 @@ public final class ReferenceLibraryViewController: UIReferenceLibraryViewControl
 	}
 	
 }
+#endif

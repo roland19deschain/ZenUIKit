@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 import ZenCoreGraphics
 
@@ -76,3 +77,4 @@ public final class ScaleTransformDismissTransitionAnimator: BounceTransitionAnim
 	}
 	
 }
+#endif

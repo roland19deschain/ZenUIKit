@@ -9,7 +9,7 @@ ZenUIKit is a collection of convenient and concise extensions, views and functio
 
 ## Requirements
 
-- **iOS** 26.0+
+- **iOS** 26.0+, including Mac Catalyst and Mac (Designed for iPad)
 - Xcode with Swift 6.4+
 
 ## Installation

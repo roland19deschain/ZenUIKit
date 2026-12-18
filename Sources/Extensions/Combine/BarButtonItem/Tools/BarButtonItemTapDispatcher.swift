@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// The target of a bar button item that forwards its taps to all tap subscriptions.
@@ -69,3 +70,4 @@ private extension BarButtonItemTapDispatcher {
 	}
 	
 }
+#endif

@@ -9,7 +9,10 @@ and Combine publishers for UIKit controls.
 
 - Distribution: **Swift Package Manager only** (CocoaPods support was dropped — do not add a podspec).
 - Swift tools version: **6.4**, language mode: **Swift 6** (strict concurrency checking is on).
-- Platform: **iOS 26+** only.
+- Platform: **iOS 26+**, including Mac Catalyst and Mac (Designed for iPad).
+  Every source file is wrapped in `#if os(iOS)`, and the manifest declares macOS, tvOS, watchOS and visionOS 26
+  with the minimum versions of the dependencies: on those platforms the module is empty, but the package builds,
+  for example for the default "My Mac" destination of Xcode. Keep both when adding files or changing dependencies.
 - Product: a single **static** library `ZenUIKit`.
 - Dependencies (sibling libraries of the same author):
   - [ZenSwift](https://github.com/roland19deschain/ZenSwift) — Swift standard library extensions.
@@ -36,11 +39,18 @@ Tests/ZenUIKitTests.swift   XCTest target (currently empty)
 
 ## Build & test
 
-UIKit is not available on macOS, so `swift build` does not work — build with Xcode for iOS:
+UIKit is not available on macOS, so `swift build` produces an empty module — build and test with Xcode:
 
 ```bash
 xcodebuild -scheme ZenUIKit -destination 'generic/platform=iOS' build
 xcodebuild test -scheme ZenUIKit -destination 'platform=iOS Simulator,name=<any iPhone>'
+# the package must also build for the other destinations, including the default "My Mac":
+xcodebuild -scheme ZenUIKit -destination 'platform=macOS' build
+xcodebuild -scheme ZenUIKit -destination 'platform=macOS,variant=Mac Catalyst' build
+xcodebuild -scheme ZenUIKit -destination 'platform=macOS,variant=Designed for iPad' build
+xcodebuild -scheme ZenUIKit -destination 'generic/platform=tvOS' build
+xcodebuild -scheme ZenUIKit -destination 'generic/platform=watchOS' build
+xcodebuild -scheme ZenUIKit -destination 'generic/platform=visionOS' build
 ```
 
 After code changes, build and run the tests to verify them; the build must stay free of warnings.

@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 extension UICollectionView {
@@ -53,3 +54,4 @@ private extension UICollectionView {
 	}
 	
 }
+#endif

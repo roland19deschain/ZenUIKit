@@ -1,3 +1,4 @@
+#if os(iOS)
 import Foundation
 
 /// The interface for receiving layout updates of an `AutosizingTextView`.
@@ -10,3 +11,4 @@ import Foundation
 	func autosizingTextViewDidUpdateLayout(textView: AutosizingTextView)
 	
 }
+#endif

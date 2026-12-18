@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 public extension UIScrollView {
@@ -30,3 +31,4 @@ public extension UIScrollView {
 	}
 	
 }
+#endif

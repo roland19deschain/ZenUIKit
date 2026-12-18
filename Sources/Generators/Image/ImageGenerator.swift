@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// Generates images programmatically.
@@ -61,3 +62,4 @@ public extension ImageGenerator {
 	}
 	
 }
+#endif
